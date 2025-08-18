@@ -1,0 +1,54 @@
+<div class="container">
+  <h2>Employee Records</h2>
+
+  <!-- Add Record Form -->
+  <div class="form">
+    <input type="number" placeholder="Enter ID" [(ngModel)]="newEmployee.id">
+    <input type="text" placeholder="Enter Name" [(ngModel)]="newEmployee.name">
+    <input type="text" placeholder="Enter Role" [(ngModel)]="newEmployee.role">
+    <button (click)="addRecord()">Add</button>
+  </div>
+
+  <!-- Show validation errors -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees; let i = index">
+        <!-- Normal row -->
+        <td *ngIf="editIndex !== i">{{ emp.id }}</td>
+        <td *ngIf="editIndex !== i">{{ emp.name }}</td>
+        <td *ngIf="editIndex !== i">{{ emp.role }}</td>
+
+        <!-- Edit Mode -->
+        <td *ngIf="editIndex === i">
+          <input type="number" [(ngModel)]="emp.id">
+        </td>
+        <td *ngIf="editIndex === i">
+          <input type="text" [(ngModel)]="emp.name">
+        </td>
+        <td *ngIf="editIndex === i">
+          <input type="text" [(ngModel)]="emp.role">
+        </td>
+
+        <!-- Actions -->
+        <td>
+          <button *ngIf="editIndex !== i" (click)="editRecord(i)">Edit</button>
+          <button *ngIf="editIndex === i" (click)="saveRecord()">Save</button>
+          <button (click)="deleteRecord(i)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
